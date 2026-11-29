@@ -4,6 +4,20 @@ Semua perubahan penting tema ini dicatat di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/),
 versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [2.6.3] - 2026-11-29
+
+### Fixed
+
+- **Tabel app custom ikut gelap di Glass Hitam RGB**
+  (laporan Syamsul dari Monitoring Kuota: baris tabel masih
+  zebra putih + teks gelap): override zebra & warna sel
+  tabel di `rgb.css` diperluas dari `#maincontent
+  .cbi-section` ke **seluruh `#maincontent`** — zebra generik
+  cascade menembak semua tabel dan warna `td` bawaannya
+  adalah aturan langsung yang mengalahkan warna warisan
+  app, jadi perbaikan 2.6.1 belum menjangkau tabel di luar
+  kartu standar LuCI.
+
 ## [2.6.2] - 2026-11-29
 
 ### Fixed
