@@ -149,6 +149,7 @@ header, header > .fill {
 
 header::before,
 #menu::before,
+.main-left::before,
 #maincontent .cbi-section::before,
 .btw-wrap .btw-card::before {
 	content: "";
@@ -170,6 +171,35 @@ header::before,
 /* Section bersarang tidak ikut bercincin (sudah diwakili
    cincin section induknya). */
 .cbi-section .cbi-section::before { content: none; }
+
+/* Tabel & judul di dalam kartu (2.6.1): zebra terang bawaan
+   tema (--white-color-low) bikin baris genap putih mencolok
+   dan baris ganjil berteks gelap tak terbaca di atas kaca
+   hitam (terlihat di Status > Overview). Semua baris kini
+   transparan dengan aksen zebra tipis, teks sel & judul
+   seksi dibalik terang, garis tabel dilembutkan. */
+#maincontent .cbi-section div > table > tbody > tr:nth-of-type(2n),
+#maincontent .cbi-section div > .table > .tr:nth-of-type(2n),
+#maincontent .cbi-section .cbi-section-table-row {
+	background-color: rgba(255, 255, 255, .05);
+}
+#maincontent .cbi-section table,
+#maincontent .cbi-section .table {
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, .14);
+}
+#maincontent .cbi-section tr > td,
+#maincontent .cbi-section tr > th,
+#maincontent .cbi-section .tr > .td,
+#maincontent .cbi-section .tr > .th {
+	border-top-color: rgba(255, 255, 255, .10);
+	color: #e9e9ee;
+}
+#maincontent .cbi-section legend,
+#maincontent .cbi-section h2,
+#maincontent .cbi-section h3,
+#maincontent .cbi-section h4 {
+	color: #f2f2f5;
+}
 
 @media (prefers-reduced-motion: reduce) {
 	header::before, #menu::before,

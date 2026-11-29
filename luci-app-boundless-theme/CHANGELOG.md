@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.6.1] - 2026-11-29
+
+### Added
+
+- **Preset opacity Glass** di kartu Ganti Tema: tombol
+  **Jernih** (55/55/30/35), **Seimbang** (68/68/42/50 —
+  sama dengan bawaan), **Pekat** (88/88/72/82) — satu klik
+  mengisi keempat slider Header/Dock/Sidebar/Kartu dan
+  menyimpan lewat endpoint material yang sama.
+
 ## [2.6.0] - 2026-11-29
 
 ### Added

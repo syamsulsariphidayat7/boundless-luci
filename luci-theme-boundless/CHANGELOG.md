@@ -4,6 +4,23 @@ Semua perubahan penting tema ini dicatat di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/),
 versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [2.6.1] - 2026-11-29
+
+### Fixed
+
+- **Tabel di mode Glass Hitam RGB terbaca lagi** (laporan
+  Syamsul dari Status > Overview): zebra terang bawaan tema
+  bikin baris genap putih mencolok dan baris ganjil berteks
+  gelap tak terbaca di atas kaca hitam. Di `rgb.css` semua
+  baris tabel kini transparan beraksen zebra tipis, teks sel
+  & judul seksi dibalik terang, garis tabel dilembutkan.
+
+### Added
+
+- **Cincin RGB juga di sidebar** (`.main-left::before`,
+  atas permintaan Syamsul) — panel sidebar kini ikut
+  berbingkai RGB seperti header, dock, dan kartu.
+
 ## [2.6.0] - 2026-11-29
 
 ### Added

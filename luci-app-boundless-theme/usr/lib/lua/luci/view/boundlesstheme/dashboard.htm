@@ -135,6 +135,12 @@
       <div class="btw-grow"><label for="btw-glass-side">Sidebar</label><input type="range" id="btw-glass-side" min="20" max="85" step="1"><span class="gv" id="btw-glass-side-v"></span></div>
       <div class="btw-grow"><label for="btw-glass-card">Kartu</label><input type="range" id="btw-glass-card" min="30" max="90" step="1"><span class="gv" id="btw-glass-card-v"></span></div>
       <p class="btw-note">Opacity efek per permukaan (Glass &amp; Glass Hitam RGB) &mdash; geser untuk pratinjau, lepas untuk menyimpan. Tersimpan di perangkat.</p>
+      <div class="btw-btnrow">
+        <span class="btw-note" style="align-self:center">Preset opacity:</span>
+        <button class="btw-btn" type="button" data-glass-preset="jernih">Jernih</button>
+        <button class="btw-btn" type="button" data-glass-preset="seimbang">Seimbang</button>
+        <button class="btw-btn" type="button" data-glass-preset="pekat">Pekat</button>
+      </div>
     </div>
     <div class="btw-statusline" id="btw-theme-status"></div>
     <div class="btw-statusline" id="btw-scheme-status"></div>
@@ -429,6 +435,39 @@ $("btw-glass-reset").addEventListener("click", function(){
   }).catch(function(){
     st.className = "btw-statusline err";
     st.textContent = "Gagal menghubungi server.";
+  });
+});
+
+/* Preset opacity Glass (2.6.1) — satu klik mengisi keempat
+   slider lalu menyimpan lewat jalur yang sama seperti
+   Reset Opacity. Angka dalam rentang GLASS_RANGES controller. */
+var GLASS_PRESETS = {
+  jernih:   { header: 55, dock: 55, side: 30, card: 35 },
+  seimbang: { header: 68, dock: 68, side: 42, card: 50 },
+  pekat:    { header: 88, dock: 88, side: 72, card: 82 }
+};
+document.querySelectorAll("[data-glass-preset]").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    var p = GLASS_PRESETS[btn.getAttribute("data-glass-preset")];
+    if (!p) return;
+    GLASS_KEYS.forEach(function(k){ $("btw-glass-" + k).value = p[k]; });
+    previewGlass();
+    var st = $("btw-material-status");
+    st.className = "btw-statusline"; st.textContent = "Menerapkan preset opacity...";
+    var payload = glassPayload();
+    payload.material = materialMode();
+    postJSON(URL_MATERIAL, payload).then(function(r){
+      if (!r.ok) {
+        st.className = "btw-statusline err";
+        st.textContent = "Gagal: " + (r.error || "tidak diketahui");
+        return;
+      }
+      st.className = "btw-statusline ok";
+      st.textContent = "Preset opacity diterapkan (Header " + p.header + "%, Dock " + p.dock + "%, Sidebar " + p.side + "%, Kartu " + p.card + "%). Refresh halaman LuCI lain untuk melihatnya.";
+    }).catch(function(){
+      st.className = "btw-statusline err";
+      st.textContent = "Gagal menghubungi server.";
+    });
   });
 });
 
