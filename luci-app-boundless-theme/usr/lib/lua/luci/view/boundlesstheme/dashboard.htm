@@ -53,6 +53,12 @@
 .btw-select{appearance:auto;border:1px solid var(--btw-border);background:#fff;color:var(--btw-text);border-radius:10px;padding:9px 12px;font-size:13.5px;font-weight:600;min-width:230px;cursor:pointer}
 .btw-glass-sliders{display:none;margin-top:14px;border-top:1px solid var(--btw-border);padding-top:12px}
 .btw-glass-sliders.show{display:block}
+.btw-seg{display:inline-flex;background:#eef2f6;border:1px solid var(--btw-border);border-radius:999px;padding:3px;gap:2px}
+.btw-seg label{position:relative;cursor:pointer;display:inline-flex}
+.btw-seg input{position:absolute;opacity:0;pointer-events:none}
+.btw-seg label>span{display:inline-block;padding:6px 13px;border-radius:999px;font-size:13px;font-weight:600;color:var(--btw-muted);white-space:nowrap}
+.btw-seg input:checked+span{background:var(--btw-grad);color:#fff}
+.btw-seg input:focus-visible+span{outline:2px solid var(--btw-primary,#0b486b);outline-offset:1px}
 .btw-grow{display:flex;align-items:center;gap:12px;padding:5px 0;font-size:13.5px}
 .btw-grow label{width:80px;flex:none;font-weight:600}
 .btw-grow input[type=range]{flex:1;accent-color:var(--btw-primary,#0b486b);cursor:pointer}
@@ -109,10 +115,11 @@
         <button class="btw-btn primary" id="btw-btn-scheme" type="button">Terapkan Skema</button>
       </span>
       <span id="btw-material-row" style="display:none;align-items:center;gap:8px">
-        <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer" title="Header, sidebar, dock &amp; kartu jadi kaca buram">
-          <span class="btw-switch"><input type="checkbox" id="btw-material-toggle"><span class="btw-track"></span></span>
-          <b>Efek Glass</b>
-        </label>
+        <span class="btw-seg" id="btw-material-seg" title="Efek permukaan header, sidebar, dock &amp; kartu">
+          <label><input type="radio" name="btw-mat" value="standar"><span>Standar</span></label>
+          <label><input type="radio" name="btw-mat" value="glass"><span>Glass</span></label>
+          <label><input type="radio" name="btw-mat" value="blackrgb"><span>Glass Hitam RGB</span></label>
+        </span>
         <button class="btw-btn primary" id="btw-glass-reset" type="button" style="display:none" title="Kembalikan opacity Header, Dock, Sidebar &amp; Kartu ke nilai bawaan">Reset Opacity</button>
       </span>
     </div>
@@ -121,7 +128,7 @@
       <div class="btw-grow"><label for="btw-glass-dock">Dock</label><input type="range" id="btw-glass-dock" min="40" max="95" step="1"><span class="gv" id="btw-glass-dock-v"></span></div>
       <div class="btw-grow"><label for="btw-glass-side">Sidebar</label><input type="range" id="btw-glass-side" min="20" max="85" step="1"><span class="gv" id="btw-glass-side-v"></span></div>
       <div class="btw-grow"><label for="btw-glass-card">Kartu</label><input type="range" id="btw-glass-card" min="30" max="90" step="1"><span class="gv" id="btw-glass-card-v"></span></div>
-      <p class="btw-note">Opacity Efek Glass per permukaan &mdash; geser untuk pratinjau, lepas untuk menyimpan. Tersimpan di perangkat.</p>
+      <p class="btw-note">Opacity efek per permukaan (Glass &amp; Glass Hitam RGB) &mdash; geser untuk pratinjau, lepas untuk menyimpan. Tersimpan di perangkat.</p>
     </div>
     <div class="btw-statusline" id="btw-theme-status"></div>
     <div class="btw-statusline" id="btw-scheme-status"></div>
@@ -297,26 +304,35 @@ function syncSchemeRow(){
 }
 $("btw-theme-select").addEventListener("change", syncSchemeRow);
 
-/* ---------- Efek Glass ---------- */
-$("btw-material-toggle").addEventListener("change", function(){
-  var on = this.checked, st = $("btw-material-status"), cb = this;
-  st.className = "btw-statusline"; st.textContent = on ? "Menyalakan Efek Glass..." : "Mematikan Efek Glass...";
-  postJSON(URL_MATERIAL, { material: on ? "glass" : "standar" }).then(function(r){
-    if (!r.ok) {
-      cb.checked = !on;
+/* ---------- Efek permukaan: Standar / Glass / Glass Hitam RGB ---------- */
+var MATERIAL_NAMES = { standar: "Standar", glass: "Efek Glass", blackrgb: "Efek Glass Hitam RGB" };
+function materialMode(){
+  var el = document.querySelector("input[name='btw-mat']:checked");
+  return el ? el.value : "standar";
+}
+function setMaterialMode(m){
+  var els = document.querySelectorAll("input[name='btw-mat']");
+  for (var i = 0; i < els.length; i++) els[i].checked = (els[i].value === m);
+}
+document.querySelectorAll("input[name='btw-mat']").forEach(function(radio){
+  radio.addEventListener("change", function(){
+    var mode = this.value, st = $("btw-material-status");
+    st.className = "btw-statusline"; st.textContent = "Menerapkan " + MATERIAL_NAMES[mode] + "...";
+    postJSON(URL_MATERIAL, { material: mode }).then(function(r){
+      if (!r.ok) {
+        st.className = "btw-statusline err";
+        st.textContent = "Gagal: " + (r.error || "tidak diketahui");
+        refresh();
+        return;
+      }
+      st.className = "btw-statusline ok";
+      st.textContent = MATERIAL_NAMES[mode] + " aktif. Refresh halaman LuCI lain untuk melihatnya.";
+      syncGlassSliders();
+    }).catch(function(){
       st.className = "btw-statusline err";
-      st.textContent = "Gagal: " + (r.error || "tidak diketahui");
-      return;
-    }
-    st.className = "btw-statusline ok";
-    st.textContent = on ? "Efek Glass aktif. Refresh halaman LuCI lain untuk melihatnya."
-                        : "Efek Glass mati. Refresh halaman LuCI lain untuk melihatnya.";
-    syncGlassSliders();
-  }).catch(function(){
-    cb.checked = !on;
-    st.className = "btw-statusline err";
-    st.textContent = "Gagal menghubungi server.";
-    syncGlassSliders();
+      st.textContent = "Gagal menghubungi server.";
+      refresh();
+    });
   });
 });
 
@@ -328,7 +344,8 @@ $("btw-material-toggle").addEventListener("change", function(){
    POST simpan ke server (rentang divalidasi ulang di sana). */
 var GLASS_KEYS = ["header", "dock", "side", "card"];
 function glassPayload(){
-  var p = { material: "glass" };
+  var m = materialMode();
+  var p = { material: (m === "standar") ? "glass" : m };
   GLASS_KEYS.forEach(function(k){ p["glass_" + k] = $("btw-glass-" + k).value; });
   return p;
 }
@@ -341,7 +358,7 @@ function previewGlass(){
   GLASS_KEYS.forEach(function(k){ $("btw-glass-" + k + "-v").textContent = $("btw-glass-" + k).value + "%"; });
 }
 function syncGlassSliders(){
-  var on = $("btw-material-toggle").checked && $("btw-theme-select").value === "/luci-static/boundless";
+  var on = materialMode() !== "standar" && $("btw-theme-select").value === "/luci-static/boundless";
   $("btw-glass-sliders").className = "btw-glass-sliders" + (on ? " show" : "");
   $("btw-glass-reset").style.display = on ? "" : "none";
 }
@@ -379,7 +396,7 @@ $("btw-glass-reset").addEventListener("click", function(){
   previewGlass();
   st.className = "btw-statusline"; st.textContent = "Mereset opacity Glass ke default...";
   var p = glassPayload();
-  p.material = $("btw-material-toggle").checked ? "glass" : "standar";
+  p.material = materialMode();
   postJSON(URL_MATERIAL, p).then(function(r){
     if (!r.ok) {
       st.className = "btw-statusline err";
@@ -409,7 +426,7 @@ function refresh(){
     fillThemes(s);
     fillSchemes(s);
     applyPanelScheme(s.scheme);
-    $("btw-material-toggle").checked = (s.material === "glass");
+    setMaterialMode(s.material || "standar");
     fillGlass(s.glass);
     syncSchemeRow();
   }).catch(function(){ /* STB mungkin sedang restart; abaikan */ });

@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.5.0] - 2026-11-29
+
+### Added
+
+- **Mode efek ketiga: Glass Hitam RGB.** Saklar "Efek Glass" di
+  kartu Ganti Tema diganti pemilih segmen tiga pilihan —
+  **Standar / Glass / Glass Hitam RGB** (`settings.material`
+  kini menerima `blackrgb`). Untuk mode baru, `material.css`
+  ditulis berisi `@import glass.css` + `@import rgb.css`
+  (file tema baru) + variabel opacity yang sama, jadi slider
+  opacity berlaku juga di mode ini. Alur update yang menerapkan
+  ulang material ikut mendukung nilai baru.
+
 ## [2.4.5] - 2026-11-15
 
 Tidak ada perubahan kode aplikasi pada rilis ini — nomor versi

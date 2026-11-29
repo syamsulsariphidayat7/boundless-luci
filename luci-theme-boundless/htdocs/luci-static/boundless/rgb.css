@@ -1,0 +1,141 @@
+/*
+ * boundless rgb.css - lapisan efek Glass Hitam RGB (sejak 2.5.0).
+ *
+ * File ini TIDAK dimuat langsung: dashboard menulis material.css
+ * berisi @import ke glass.css LALU ke file ini saat user memilih
+ * mode "Glass Hitam RGB" (System > Boundless Theme). Urutan itu
+ * penting - aturan di sini menimpa glass.css pada specificity
+ * yang sama / lebih tinggi.
+ *
+ * Isinya: (1) permukaan kaca yang sama dengan glass.css
+ * digelapkan jadi kaca hitam; teks dan kontrol yang warnanya
+ * dirancang untuk permukaan terang dibalik supaya tetap
+ * terbaca. (2) Border gradasi RGB bergerak (conic-gradient
+ * berputar via @property) di header, dock, dan kartu - TANPA
+ * shadow / glow sama sekali (permintaan Syamsul). Sidebar
+ * hanya digelapkan, tanpa cincin: posisinya menempel ke tepi
+ * layar sehingga cincinnya akan terpotong.
+ *
+ * Jebakan lama tetap dijaga: tidak ada filter / transform /
+ * backdrop-filter BARU di header atau ancestor lain dari dock
+ * #menu - cincin digambar oleh ::before milik elemen itu
+ * sendiri dengan mask, bukan dengan filter di leluhur.
+ * Browser tanpa @property menampilkan border RGB diam
+ * (tetap pelangi, tidak berputar).
+ */
+
+@property --rgb-a {
+	syntax: "<angle>";
+	initial-value: 0deg;
+	inherits: false;
+}
+@keyframes btw-rgb-spin { to { --rgb-a: 360deg; } }
+
+/* ---------- 1. Kaca hitam ---------- */
+
+/* Header: gradien skema diganti gradien hitam. */
+header, header > .fill {
+	background-image: linear-gradient(90deg,
+		color-mix(in srgb, #050507 var(--glass-header, 68%), transparent) 0%,
+		color-mix(in srgb, #141419 var(--glass-header, 68%), transparent) 100%);
+}
+
+/* Sidebar: hitam pekat (lantai opacity .84 demi keterbacaan
+   teks navigasi yang dibalik ke terang). */
+.main-left {
+	background-color: rgba(9, 9, 13, max(var(--glass-side, .42), .84));
+}
+.main > .main-left > .nav > li a { color: #cfcfd6; }
+.main > .main-left > .nav > .slide > .menu,
+.main > .main-left > .nav > li > [data-title] { color: #f2f2f5; }
+
+/* Dock: gradien skema diganti gradien hitam. */
+#menu {
+	background-image: linear-gradient(135deg,
+		color-mix(in srgb, #050507 var(--glass-dock, 68%), transparent) 0%,
+		color-mix(in srgb, #141419 var(--glass-dock, 68%), transparent) 100%) !important;
+}
+
+/* Kartu konten + kartu dashboard: kaca hitam, teks terang. */
+#maincontent .cbi-section,
+.btw-wrap .btw-card {
+	background: rgba(9, 9, 13, max(var(--glass-card, .50), .84));
+	color: #e9e9ee;
+}
+
+/* Variabel dashboard dibalik untuk mode ini. */
+.btw-wrap {
+	--btw-text: #ececf1;
+	--btw-muted: #a8a8b3;
+	--btw-border: rgba(255, 255, 255, .16);
+	--btw-card: rgba(9, 9, 13, .84);
+}
+
+/* Kontrol formulir di kartu gelap: teks & garis bawahnya
+   dirancang untuk permukaan terang (rgba(0,0,0,.87) di
+   cascade.css), jadi dibalik di sini. Panel dropdown yang
+   terbuka latarnya tetap terang, teksnya dikembalikan gelap.
+   Tombol aksi berwarna (.cbi-button) tidak disentuh. */
+#maincontent .cbi-section input,
+#maincontent .cbi-section select,
+#maincontent .cbi-section textarea,
+#maincontent .cbi-section button:not(.cbi-button),
+#maincontent .cbi-section .cbi-dropdown {
+	color: rgba(255, 255, 255, .92);
+	border-bottom-color: rgba(255, 255, 255, .38);
+}
+#maincontent .cbi-section .cbi-dropdown > ul {
+	color: rgba(0, 0, 0, .87);
+}
+
+/* Kontrol dashboard yang latarnya terang eksplisit (#fff)
+   digelapkan supaya pasangan latar-teksnya tetap terbaca. */
+.btw-wrap .btw-btn,
+.btw-wrap .btw-select,
+.btw-wrap .btw-seg {
+	background: rgba(255, 255, 255, .07);
+	color: #ececf1;
+}
+.btw-wrap .btw-notes { background: rgba(255, 255, 255, .06); }
+.btw-wrap .btw-card input[type="text"],
+.btw-wrap .btw-card input[type="number"],
+.btw-wrap .btw-card textarea {
+	background: rgba(255, 255, 255, .07);
+	color: #ececf1;
+	border-color: rgba(255, 255, 255, .2);
+}
+
+/* ---------- 2. Border RGB bergerak (tanpa shadow) ---------- */
+
+#maincontent .cbi-section,
+.btw-wrap .btw-card { position: relative; }
+
+header::before,
+#menu::before,
+#maincontent .cbi-section::before,
+.btw-wrap .btw-card::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	padding: 1.5px;
+	background: conic-gradient(from var(--rgb-a),
+		#ff004c, #ff8a00, #ffee00, #00e676, #00b0ff, #7a00ff, #ff004c);
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	mask-composite: exclude;
+	animation: btw-rgb-spin 5s linear infinite;
+	pointer-events: none;
+	z-index: 3;
+}
+
+/* Section bersarang tidak ikut bercincin (sudah diwakili
+   cincin section induknya). */
+.cbi-section .cbi-section::before { content: none; }
+
+@media (prefers-reduced-motion: reduce) {
+	header::before, #menu::before,
+	#maincontent .cbi-section::before,
+	.btw-wrap .btw-card::before { animation: none; }
+}

@@ -4,6 +4,24 @@ Semua perubahan penting tema ini dicatat di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/),
 versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [2.5.0] - 2026-11-29
+
+### Added
+
+- **Efek Glass Hitam RGB** (file baru `rgb.css`, dimuat sesudah
+  `glass.css` saat mode dipilih dari dashboard): permukaan kaca
+  yang sama digelapkan jadi kaca hitam — header dan dock memakai
+  gradien hitam, sidebar dan kartu hitam pekat dengan teks
+  dibalik ke terang (kontrol formulir di kartu gelap ikut
+  dibalik supaya tetap terbaca; panel dropdown terbuka tetap
+  terang). Header, dock, dan kartu mendapat **border gradasi
+  RGB yang berputar** (conic-gradient via `@property`, 1.5px)
+  — **tanpa shadow/glow**, sesuai permintaan Syamsul. Sidebar
+  tanpa cincin (menempel tepi layar). Browser tanpa
+  `@property` menampilkan border RGB diam; mode ini tidak
+  menambah filter/transform/backdrop-filter baru di `header`
+  atau leluhur `#menu` mana pun.
+
 ## [2.4.5] - 2026-11-15
 
 ### Fixed

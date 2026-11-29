@@ -295,14 +295,17 @@ local function write_scheme_css(s)
 end
 
 -- Efek Glass (2.0.0): pilihan user disimpan di UCI
--- (settings.material = standar|glass) dan ditulis dashboard ke
--- material.css, yang di-link template header SESUDAH cascade.css.
--- "glass" = file berisi @import ke glass.css milik tema; selain
--- itu file komentar saja (tampilan standar).
+-- (settings.material = standar|glass|blackrgb) dan ditulis
+-- dashboard ke material.css, yang di-link template header
+-- SESUDAH cascade.css. "glass" = file berisi @import ke
+-- glass.css milik tema; "blackrgb" (2.5.0) = glass.css +
+-- rgb.css (kaca hitam + border RGB bergerak); selain itu file
+-- komentar saja (tampilan standar).
 local function current_material()
 	local uci = luci.model.uci.cursor()
-	if uci:get("boundlesstheme", "settings", "material") == "glass" then
-		return "glass"
+	local m = uci:get("boundlesstheme", "settings", "material")
+	if m == "glass" or m == "blackrgb" then
+		return m
 	end
 	return "standar"
 end
@@ -339,9 +342,12 @@ end
 local function write_material_css(id)
 	local f = io.open(MATERIAL_CSS, "w")
 	if not f then return false end
-	if id == "glass" then
+	if id == "glass" or id == "blackrgb" then
 		local g = current_glass()
 		f:write("/* Efek Glass aktif - ditulis dashboard Boundless Theme; jangan diedit manual. */\n@import url(\"glass.css\");\n")
+		if id == "blackrgb" then
+			f:write("@import url(\"rgb.css\");\n")
+		end
 		-- Variabel opacity untuk glass.css; ditulis SESUDAH
 		-- @import supaya menimpa fallback di file tema.
 		f:write(string.format(":root{--glass-header:%d%%;--glass-dock:%d%%;--glass-side:%s;--glass-card:%s}\n",
@@ -824,7 +830,7 @@ function action_material()
 	local http = luci.http
 	http.prepare_content("application/json")
 	local id = http.formvalue("material") or ""
-	if id ~= "glass" and id ~= "standar" then
+	if id ~= "glass" and id ~= "standar" and id ~= "blackrgb" then
 		http.status(400, "Bad Request")
 		return http.write(luci.jsonc.stringify({ ok = false, error = "material tidak dikenal" }))
 	end
