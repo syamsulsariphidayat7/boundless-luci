@@ -158,7 +158,8 @@ header::before,
 	position: absolute;
 	inset: 0;
 	border-radius: inherit;
-	padding: .5px;
+	padding: 1px;
+	opacity: .55;
 	background: conic-gradient(from var(--rgb-a),
 		#ff004c, #ff8a00, #ffee00, #00e676, #00b0ff, #7a00ff, #ff004c);
 	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);

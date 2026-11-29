@@ -4,6 +4,18 @@ Semua perubahan penting tema ini dicatat di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/),
 versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [2.6.8] - 2026-11-29
+
+### Fixed
+
+- **Cincin RGB hilang di sudut & beberapa sisi** pada
+  ketebalan 0.5px (laporan Syamsul): padding pecahan di
+  lengkung sudut ter-antialias sampai tak ter-render.
+  Triknya diganti — ketebalan kembali **1px** (utuh di
+  semua sisi & sudut) tapi **`opacity: .55`** pada cincin,
+  jadi kesan tipisnya dari transparansi, bukan dari
+  geometri pecahan.
+
 ## [2.6.7] - 2026-11-29
 
 ### Changed

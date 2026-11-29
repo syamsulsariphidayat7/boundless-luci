@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.6.8] - 2026-11-29
+
+Tidak ada perubahan kode aplikasi pada rilis ini — nomor versi
+mengikuti rilis gabungan 2.6.8 (perubahan ada di tema: cincin
+RGB 1px + opacity .55, memperbaiki cincin hilang di sudut).
+
 ## [2.6.7] - 2026-11-29
 
 Tidak ada perubahan kode aplikasi pada rilis ini — nomor versi
