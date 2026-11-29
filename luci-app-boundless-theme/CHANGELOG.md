@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.6.6] - 2026-11-29
+
+- **10 preset background baru** terdaftar di `BG_PRESETS`
+  (total 19): Kisi, Gurun, Samudra, Hutan, Kristal, Bokeh,
+  Karbon, Hujan, Galaksi, Lava — berkas gambarnya ada di
+  tema.
+
 ## [2.6.5] - 2026-11-29
 
 - **5 preset background baru** terdaftar di `BG_PRESETS`

@@ -1,6 +1,6 @@
 /**
  *	luci-theme-boundless - cascade.css
- *	Version: 2.6.5 (see the VERSION file and CHANGELOG.md; check the
+ *	Version: 2.6.6 (see the VERSION file and CHANGELOG.md; check the
  *	installed version on a device with: grep -m1 "Version:" cascade.css)
  *
  *	DERIVATIVE WORK: everything up to the "MATERIAL3 LIGHT OVERRIDES" block
@@ -3824,9 +3824,13 @@ header { height: 5rem; }
    properties here carry !important. Content gets bottom clearance
    so the dock never covers the last row (Save & Apply) of a page. */
 header { height: 4rem; }
-.main { top: 4rem; height: calc(100% - 4rem); }
-.main-left { top: 4rem; height: calc(100% - 4rem); }
-#modal_overlay { top: 4rem; }
+.main { top: 4.5rem; height: calc(100% - 4.5rem); }
+.main-left { top: 4.5rem; height: calc(100% - 4.5rem); }
+#modal_overlay { top: 4.5rem; }
+/* v26 (2026-11-29, permintaan Syamsul): konten & sidebar
+   diturunkan +0.5rem dari v25 supaya ada jarak napas di
+   bawah header (sebelumnya flush menempel). Blok desktop
+   >=1153px di akhir file juga digeser +0.75rem. */
 
 #menu {
 	position: fixed !important;
@@ -4419,15 +4423,15 @@ header > .fill > .container > #logo > img { width: 12rem; }
 	}
 
 	.main {
-		top: 5.125rem;
-		height: calc(100% - 5.125rem);
+		top: 5.875rem;
+		height: calc(100% - 5.875rem);
 	}
 
 	.main-left {
-		top: 5.125rem;
+		top: 5.875rem;
 		left: .625rem;
 		width: calc(0% + 14.375rem);
-		height: calc(100% - 5.75rem);
+		height: calc(100% - 6.5rem);
 		border-radius: 1.125rem;
 		box-shadow: 0 10px 24px rgba(20, 24, 40, .14);
 	}

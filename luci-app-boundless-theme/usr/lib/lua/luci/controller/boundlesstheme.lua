@@ -390,6 +390,16 @@ local BG_PRESETS = {
 	{ id = "hex",     file = "bg-hex.webp",     name = "Heksagon" },
 	{ id = "topo",    file = "bg-topo.webp",    name = "Topografi" },
 	{ id = "mist",    file = "bg-mist.webp",    name = "Kabut" },
+	{ id = "grid",    file = "bg-grid.webp",    name = "Kisi" },
+	{ id = "dune",    file = "bg-dune.webp",    name = "Gurun" },
+	{ id = "ocean",   file = "bg-ocean.webp",   name = "Samudra" },
+	{ id = "forest",  file = "bg-forest.webp",  name = "Hutan" },
+	{ id = "crystal", file = "bg-crystal.webp", name = "Kristal" },
+	{ id = "bokeh",   file = "bg-bokeh.webp",   name = "Bokeh" },
+	{ id = "carbon",  file = "bg-carbon.webp",  name = "Karbon" },
+	{ id = "rain",    file = "bg-rain.webp",    name = "Hujan" },
+	{ id = "galaxy",  file = "bg-galaxy.webp",  name = "Galaksi" },
+	{ id = "lava",    file = "bg-lava.webp",    name = "Lava" },
 }
 
 local function bg_preset(id)

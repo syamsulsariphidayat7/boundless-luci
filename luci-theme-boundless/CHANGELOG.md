@@ -4,6 +4,27 @@ Semua perubahan penting tema ini dicatat di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/),
 versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [2.6.6] - 2026-11-29
+
+### Added
+
+- **10 preset background baru** (total 19): **Kisi**
+  (grid perspektif), **Gurun** (bukit pasir malam),
+  **Samudra** (laut gelap), **Hutan** (pinus berkabut),
+  **Kristal** (pecahan low-poly), **Bokeh** (titik cahaya
+  buram), **Karbon** (serat karbon), **Hujan** (jendela
+  berembun hujan), **Galaksi** (galaksi spiral samar),
+  **Lava** (retakan bara di batu hitam). Semua gelap &
+  subtil, 1920×1152 WebP.
+
+### Changed
+
+- **Jarak napas di bawah header** (permintaan Syamsul:
+  konten & nav terlalu menempel): offset `.main`/
+  `.main-left`/`#modal_overlay` 4rem → **4.5rem** di
+  `cascade.css`, dan layout desktop ≥1153px 5.125rem →
+  **5.875rem** (jarak bawah sidebar dijaga tetap).
+
 ## [2.6.5] - 2026-11-29
 
 ### Added
