@@ -33,13 +33,23 @@
 
 /* ---------- 1. Kaca hitam ---------- */
 
-/* Latar halaman ikut digelapkan (2.5.1, mencontoh
-   luci-theme-alpha: backdrop nyaris hitam total, permukaan
-   kaca gelap di atasnya) - tanpa ini kartu hitam terlihat
-   melayang di atas latar terang bawaan tema. Judul halaman
-   LuCI yang berada di luar kartu dibalik ke terang. */
-body { background-color: #0a0a0c; }
-.main { background: #0a0a0c; }
+/* Latar halaman = gradien skema yang digelapkan, terpasang
+   tetap di body (2.5.1 mencontoh luci-theme-alpha untuk
+   backdrop gelap totalnya; 2.5.2 mengganti hitam polosnya
+   dengan gradien skema gelap) - ini bahan yang dilihat
+   menembus kaca: tanpa backdrop berwarna, blur di glass.css
+   tidak punya apa-apa untuk diburamkan dan kartu terlihat
+   hitam pekat tak tembus. Judul halaman LuCI yang berada di
+   luar kartu dibalik ke terang. */
+body {
+	background-color: #0a0a0c;
+	background-image: linear-gradient(135deg,
+		color-mix(in srgb, var(--m3-c1) 45%, #000) 0%,
+		color-mix(in srgb, var(--m3-c2) 40%, #000) 100%);
+	background-attachment: fixed;
+	background-size: cover;
+}
+.main { background: transparent; }
 .main-right { background-color: transparent; }
 #maincontent > .container > h2,
 #maincontent > .container > h3 { color: #f2f2f5; }
@@ -51,10 +61,12 @@ header, header > .fill {
 		color-mix(in srgb, #141419 var(--glass-header, 68%), transparent) 100%);
 }
 
-/* Sidebar: hitam pekat (lantai opacity .84 demi keterbacaan
-   teks navigasi yang dibalik ke terang). */
+/* Sidebar: kaca hitam transparan mengikuti slider (lantai
+   opacity 2.5.1 dibuang di 2.5.2 - backdrop-nya sekarang
+   gradien gelap, bukan latar terang, jadi teks terang tetap
+   terbaca pada alpha slider). */
 .main-left {
-	background-color: rgba(9, 9, 13, max(var(--glass-side, .42), .84));
+	background-color: rgba(9, 9, 13, var(--glass-side, .42));
 }
 .main > .main-left > .nav > li a { color: #cfcfd6; }
 .main > .main-left > .nav > .slide > .menu,
@@ -74,10 +86,13 @@ header, header > .fill {
 		color-mix(in srgb, #141419 var(--glass-dock, 68%), transparent) 100%) !important;
 }
 
-/* Kartu konten + kartu dashboard: kaca hitam, teks terang. */
+/* Kartu konten + kartu dashboard: kaca hitam transparan
+   (alpha dari slider Kartu), teks terang. Blur dari
+   glass.css kini memburamkan gradien backdrop di belakang
+   kartu - efek kaca betulan seperti Alpha. */
 #maincontent .cbi-section,
 .btw-wrap .btw-card {
-	background: rgba(9, 9, 13, max(var(--glass-card, .50), .84));
+	background: rgba(9, 9, 13, var(--glass-card, .50));
 	color: #e9e9ee;
 }
 
@@ -90,7 +105,7 @@ header, header > .fill {
 	--btw-text: #ececf1;
 	--btw-muted: #b3b3bc;
 	--btw-border: rgba(255, 255, 255, .16);
-	--btw-card: rgba(9, 9, 13, .84);
+	--btw-card: rgba(9, 9, 13, var(--glass-card, .50));
 }
 
 /* Kontrol formulir di kartu gelap: teks & garis bawahnya

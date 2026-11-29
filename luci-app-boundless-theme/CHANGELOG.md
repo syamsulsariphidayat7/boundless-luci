@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.5.2] - 2026-11-29
+
+Tidak ada perubahan kode aplikasi pada rilis ini — nomor versi
+mengikuti rilis gabungan 2.5.2 (perubahan ada di tema: kaca
+mode Glass Hitam RGB jadi transparan + blur).
+
 ## [2.5.1] - 2026-11-29
 
 Tidak ada perubahan kode aplikasi pada rilis ini — nomor versi

@@ -4,6 +4,21 @@ Semua perubahan penting tema ini dicatat di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/),
 versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [2.5.2] - 2026-11-29
+
+### Fixed
+
+- **Glass Hitam RGB kini transparan + blur betulan**
+  (laporan Syamsul atas 2.5.1: "gak transparan blur kaya
+  Alpha"). Sebabnya: backdrop hitam polos + lantai opacity
+  .84 membuat kartu hitam pekat, dan blur `glass.css` tidak
+  punya apa-apa untuk diburamkan. Sekarang backdrop halaman
+  adalah **gradien skema yang digelapkan** (color-mix
+  `--m3-c1`/`--m3-c2` ke hitam, terpasang tetap di `body`),
+  dan kartu/sidebar kembali transparan mengikuti slider
+  opacity — blur memburamkan gradien di belakangnya, persis
+  mekanisme Alpha, tapi warnanya tetap skema Boundless.
+
 ## [2.5.1] - 2026-11-29
 
 ### Fixed
