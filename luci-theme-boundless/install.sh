@@ -48,6 +48,21 @@ if [ -f /www/luci-static/boundless/dock-data.js ]; then
 	DOCK_BAK=$(mktemp)
 	cp -f /www/luci-static/boundless/dock-data.js "$DOCK_BAK" 2>/dev/null || DOCK_BAK=""
 fi
+# Pilihan background user (background.css + gambar upload
+# bg-custom.*, ditulis dashboard sejak 2.6.0) juga sama.
+BG_BAK=""
+if [ -f /www/luci-static/boundless/background.css ]; then
+	BG_BAK=$(mktemp)
+	cp -f /www/luci-static/boundless/background.css "$BG_BAK" 2>/dev/null || BG_BAK=""
+fi
+BGC_BAK=""
+for ext in jpg png webp; do
+	if [ -f "/www/luci-static/boundless/bg-custom.$ext" ]; then
+		BGC_BAK=$(mktemp)
+		cp -f "/www/luci-static/boundless/bg-custom.$ext" "$BGC_BAK" 2>/dev/null || BGC_BAK=""
+		[ -n "$BGC_BAK" ] && BGC_EXT=$ext
+	fi
+done
 # Static files (CSS / logo / icon) -> /www/luci-static/...
 mkdir -p /www/luci-static/boundless /www/luci-static/resources
 cp -r "$DIR/htdocs/luci-static/boundless/." /www/luci-static/boundless/
@@ -65,6 +80,14 @@ fi
 if [ -n "$DOCK_BAK" ] && [ -f "$DOCK_BAK" ]; then
 	cp -f "$DOCK_BAK" /www/luci-static/boundless/dock-data.js
 	rm -f "$DOCK_BAK"
+fi
+if [ -n "$BG_BAK" ] && [ -f "$BG_BAK" ]; then
+	cp -f "$BG_BAK" /www/luci-static/boundless/background.css
+	rm -f "$BG_BAK"
+fi
+if [ -n "$BGC_BAK" ] && [ -f "$BGC_BAK" ]; then
+	cp -f "$BGC_BAK" "/www/luci-static/boundless/bg-custom.$BGC_EXT"
+	rm -f "$BGC_BAK"
 fi
 
 # Ikon navbar REYRE-WRT (v7): header tema ini menampilkan baris ikon

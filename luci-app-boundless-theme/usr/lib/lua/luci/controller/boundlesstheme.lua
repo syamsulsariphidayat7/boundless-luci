@@ -34,6 +34,10 @@ function index()
 		post("action_scheme")).leaf = true
 	entry({"admin", "system", "boundlesstheme", "material"},
 		post("action_material")).leaf = true
+	entry({"admin", "system", "boundlesstheme", "background"},
+		post("action_background")).leaf = true
+	entry({"admin", "system", "boundlesstheme", "background_upload"},
+		post("action_background_upload")).leaf = true
 	-- PERHATIAN (fix 2.2.1): endpoint dock dibuat SEJAJAR (dock,
 	-- dock_save, ...) seperti endpoint lain di file ini, BUKAN
 	-- bersarang di bawah "dock". Di 2.2.0 bentuknya
@@ -359,6 +363,160 @@ local function write_material_css(id)
 	end
 	f:close()
 	return true
+end
+
+-- =====================================================================
+-- BACKGROUND (2.6.0) - latar halaman dipilih dari dashboard:
+-- "default" (gradien skema), salah satu preset gambar bawaan
+-- tema (folder bg/ di statis tema), atau "custom" (gambar
+-- upload user, bg-custom.<ext> di folder statis tema). Pilihan
+-- disimpan di UCI settings.background dan ditulis ke
+-- background.css, yang di-link template header SESUDAH
+-- material.css - jadi gambarnya menimpa gradien backdrop
+-- rgb.css di mode Glass Hitam RGB, dan di mode Glass biasa
+-- .main dibuat transparan supaya gambarnya terlihat.
+-- =====================================================================
+
+local BACKGROUND_CSS = "/www/luci-static/boundless/background.css"
+local BG_CUSTOM_BASE = "/www/luci-static/boundless/bg-custom"
+
+local BG_PRESETS = {
+	{ id = "circuit", file = "bg-circuit.webp", name = "Circuit" },
+	{ id = "aurora",  file = "bg-aurora.webp",  name = "Aurora" },
+	{ id = "geo",     file = "bg-geo.webp",     name = "Geometris" },
+	{ id = "space",   file = "bg-space.webp",   name = "Antariksa" },
+}
+
+local function bg_preset(id)
+	for _, p in ipairs(BG_PRESETS) do
+		if p.id == id then return p end
+	end
+	return nil
+end
+
+local function bg_custom_ext()
+	for _, ext in ipairs({ "jpg", "png", "webp" }) do
+		if nixio.fs.access(BG_CUSTOM_BASE .. "." .. ext) then
+			return ext
+		end
+	end
+	return nil
+end
+
+local function current_background()
+	local uci = luci.model.uci.cursor()
+	local b = uci:get("boundlesstheme", "settings", "background")
+	if b == "custom" and bg_custom_ext() then return "custom" end
+	if b and bg_preset(b) then return b end
+	return "default"
+end
+
+local function write_background_css(id)
+	local url = nil
+	if id == "custom" then
+		local ext = bg_custom_ext()
+		if ext then
+			url = "bg-custom." .. ext
+			-- Query versi dari ukuran berkas: upload ulang
+			-- menimpa nama yang sama, tanpa ini browser bisa
+			-- menyajikan gambar lama dari cache.
+			local st = nixio.fs.stat(BG_CUSTOM_BASE .. "." .. ext)
+			if st and st.size then url = url .. "?v=" .. st.size end
+		end
+	else
+		local p = bg_preset(id or "")
+		if p then url = "bg/" .. p.file end
+	end
+	local f = io.open(BACKGROUND_CSS, "w")
+	if not f then return false end
+	if url then
+		f:write("/* Background pilihan user - ditulis dashboard Boundless Theme; jangan diedit manual. */\n")
+		f:write(string.format("body{background-image:url(\"%s\");background-size:cover;background-position:center;background-attachment:fixed}\n.main{background:transparent}\n.main-right{background-color:transparent}\n", url))
+	else
+		f:write("/* Background bawaan (gradien skema) - ditulis dashboard Boundless Theme. */\n")
+	end
+	f:close()
+	return true
+end
+
+-- POST /background - pilih background (default | preset | custom).
+function action_background()
+	if not require_post() then return end
+	local http = luci.http
+	http.prepare_content("application/json")
+	local id = http.formvalue("background") or ""
+	if id ~= "default" and id ~= "custom" and not bg_preset(id) then
+		http.status(400, "Bad Request")
+		return http.write(luci.jsonc.stringify({ ok = false, error = "background tidak dikenal" }))
+	end
+	if id == "custom" and not bg_custom_ext() then
+		http.status(400, "Bad Request")
+		return http.write(luci.jsonc.stringify({ ok = false, error = "belum ada gambar custom - upload dulu" }))
+	end
+	local uci = luci.model.uci.cursor()
+	if not uci:get_first("boundlesstheme", "settings") then
+		uci:section("boundlesstheme", "settings", "settings")
+	end
+	uci:set("boundlesstheme", "settings", "background", id)
+	uci:commit("boundlesstheme")
+	if not write_background_css(id) then
+		http.status(500, "Internal Server Error")
+		return http.write(luci.jsonc.stringify({ ok = false, error = "gagal menulis background.css - tema belum terpasang?" }))
+	end
+	http.write(luci.jsonc.stringify({ ok = true, background = current_background() }))
+end
+
+-- POST /background_upload - upload gambar background sendiri
+-- (multipart, field "file"). Format dideteksi dari magic
+-- bytes, bukan dari nama file / Content-Type kiriman. Batas
+-- 2 MB. Berkas lama bg-custom.* dibuang, pilihan langsung
+-- beralih ke "custom".
+function action_background_upload()
+	if not require_post() then return end
+	local http = luci.http
+	http.prepare_content("application/json")
+	local data = http.formvalue("file")
+	if type(data) ~= "string" or #data == 0 then
+		http.status(400, "Bad Request")
+		return http.write(luci.jsonc.stringify({ ok = false, error = "file kosong / tidak terbaca" }))
+	end
+	if #data > 2 * 1024 * 1024 then
+		http.status(400, "Bad Request")
+		return http.write(luci.jsonc.stringify({ ok = false, error = "ukuran melebihi 2 MB" }))
+	end
+	local ext = nil
+	if data:sub(1, 2) == "\255\216" then
+		ext = "jpg"
+	elseif data:sub(1, 4) == "\137PNG" then
+		ext = "png"
+	elseif data:sub(1, 4) == "RIFF" and data:sub(9, 12) == "WEBP" then
+		ext = "webp"
+	end
+	if not ext then
+		http.status(400, "Bad Request")
+		return http.write(luci.jsonc.stringify({ ok = false, error = "format harus JPG, PNG, atau WebP" }))
+	end
+	for _, e in ipairs({ "jpg", "png", "webp" }) do
+		os.remove(BG_CUSTOM_BASE .. "." .. e)
+	end
+	local f = io.open(BG_CUSTOM_BASE .. "." .. ext, "wb")
+	if not f then
+		http.status(500, "Internal Server Error")
+		return http.write(luci.jsonc.stringify({ ok = false, error = "gagal menyimpan gambar - tema belum terpasang?" }))
+	end
+	f:write(data)
+	f:close()
+	local uci = luci.model.uci.cursor()
+	if not uci:get_first("boundlesstheme", "settings") then
+		uci:section("boundlesstheme", "settings", "settings")
+	end
+	uci:set("boundlesstheme", "settings", "background", "custom")
+	uci:commit("boundlesstheme")
+	if not write_background_css("custom") then
+		http.status(500, "Internal Server Error")
+		return http.write(luci.jsonc.stringify({ ok = false, error = "gagal menulis background.css - tema belum terpasang?" }))
+	end
+	http.write(luci.jsonc.stringify({ ok = true, background = "custom", ext = ext }))
 end
 
 -- =====================================================================
@@ -743,6 +901,9 @@ function action_status()
 		schemes = schemes,
 		material = current_material(),
 		glass = current_glass(),
+		background = current_background(),
+		bg_presets = BG_PRESETS,
+		bg_custom_ext = bg_custom_ext(),
 	}))
 end
 

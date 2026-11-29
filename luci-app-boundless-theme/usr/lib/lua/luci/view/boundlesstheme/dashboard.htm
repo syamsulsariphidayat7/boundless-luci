@@ -59,6 +59,12 @@
 .btw-seg label>span{display:inline-block;padding:6px 13px;border-radius:999px;font-size:13px;font-weight:600;color:var(--btw-muted);white-space:nowrap}
 .btw-seg input:checked+span{background:var(--btw-grad);color:#fff}
 .btw-seg input:focus-visible+span{outline:2px solid var(--btw-primary,#0b486b);outline-offset:1px}
+.btw-bg-grid{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.btw-bg-tile{appearance:none;background:transparent;border:2px solid var(--btw-border);border-radius:12px;padding:5px;cursor:pointer;width:138px;color:var(--btw-text);font:inherit}
+.btw-bg-tile img,.btw-bg-tile .btw-bg-grad{display:block;width:100%;height:72px;object-fit:cover;border-radius:8px}
+.btw-bg-tile .btw-bg-grad{background:var(--btw-grad)}
+.btw-bg-tile .lbl{display:block;margin-top:5px;font-size:12.5px;font-weight:600;text-align:center}
+.btw-bg-tile.sel{border-color:var(--btw-primary,#0b486b);box-shadow:0 0 0 1px var(--btw-primary,#0b486b)}
 .btw-grow{display:flex;align-items:center;gap:12px;padding:5px 0;font-size:13.5px}
 .btw-grow label{width:80px;flex:none;font-weight:600}
 .btw-grow input[type=range]{flex:1;accent-color:var(--btw-primary,#0b486b);cursor:pointer}
@@ -135,6 +141,18 @@
     <div class="btw-statusline" id="btw-material-status"></div>
   </div>
 
+  <div class="btw-card" id="btw-bg-card" style="display:none">
+    <h2>Background</h2>
+    <p class="btw-note">Latar halaman untuk mode <b>Glass</b> &amp; <b>Glass Hitam RGB</b> &mdash; gambar tembus terlihat lewat permukaan kaca, seperti tema Alpha. <b>Gradien Skema</b> = latar bawaan mengikuti skema warna aktif. Pilihan tersimpan di perangkat.</p>
+    <div class="btw-bg-grid" id="btw-bg-grid"></div>
+    <div class="btw-btnrow">
+      <label class="btw-btn" for="btw-bg-file" style="cursor:pointer">Upload Gambar Sendiri</label>
+      <input type="file" id="btw-bg-file" accept="image/jpeg,image/png,image/webp" style="display:none">
+      <span class="btw-note">JPG / PNG / WebP, maks 2 MB. Gambar gelap paling aman untuk keterbacaan teks.</span>
+    </div>
+    <div class="btw-statusline" id="btw-bg-status"></div>
+  </div>
+
   <div class="btw-card">
     <h2>Install / Update &amp; Hapus</h2>
     <p class="btw-note" id="btw-update-text">Tema + aplikasi diperbarui dari rilis terbaru di <b>GitHub</b>; tombol Install hanya muncul bila ada versi baru. <b>Hapus</b> mencopot Boundless dan mengembalikan tema bawaan.</p>
@@ -205,6 +223,8 @@ var URL_MANAGELOG = "<%=luci.dispatcher.build_url("admin", "system", "boundlesst
 var URL_ACTIVATE = "<%=luci.dispatcher.build_url("admin", "system", "boundlesstheme", "activate")%>";
 var URL_SCHEME = "<%=luci.dispatcher.build_url("admin", "system", "boundlesstheme", "scheme")%>";
 var URL_MATERIAL = "<%=luci.dispatcher.build_url("admin", "system", "boundlesstheme", "material")%>";
+var URL_BACKGROUND = "<%=luci.dispatcher.build_url("admin", "system", "boundlesstheme", "background")%>";
+var URL_BG_UPLOAD = "<%=luci.dispatcher.build_url("admin", "system", "boundlesstheme", "background_upload")%>";
 var URL_DOCK = "<%=luci.dispatcher.build_url("admin", "system", "boundlesstheme", "dock")%>";
 var URL_DOCK_SAVE = "<%=luci.dispatcher.build_url("admin", "system", "boundlesstheme", "dock_save")%>";
 var URL_DOCK_RESET = "<%=luci.dispatcher.build_url("admin", "system", "boundlesstheme", "dock_reset")%>";
@@ -300,6 +320,7 @@ function syncSchemeRow(){
   var isB = $("btw-theme-select").value === "/luci-static/boundless";
   $("btw-scheme-group").style.display = isB ? "inline-flex" : "none";
   $("btw-material-row").style.display = isB ? "inline-flex" : "none";
+  $("btw-bg-card").style.display = isB ? "" : "none";
   syncGlassSliders();
 }
 $("btw-theme-select").addEventListener("change", syncSchemeRow);
@@ -428,9 +449,87 @@ function refresh(){
     applyPanelScheme(s.scheme);
     setMaterialMode(s.material || "standar");
     fillGlass(s.glass);
+    fillBackground(s);
     syncSchemeRow();
   }).catch(function(){ /* STB mungkin sedang restart; abaikan */ });
 }
+
+/* ---------- Background (2.6.0) ---------- */
+var bgSig = "";
+function fillBackground(s){
+  if (!s) return;
+  var grid = $("btw-bg-grid");
+  var sig = (s.background || "") + "|" + (s.bg_custom_ext || "") + "|" + ((s.bg_presets || []).length);
+  if (sig !== bgSig) {
+    bgSig = sig;
+    grid.innerHTML = "";
+    var tiles = [{ id: "default", name: "Gradien Skema", grad: true }];
+    (s.bg_presets || []).forEach(function(p){ tiles.push({ id: p.id, name: p.name, img: "/luci-static/boundless/bg/" + p.file }); });
+    if (s.bg_custom_ext) tiles.push({ id: "custom", name: "Upload Sendiri", img: "/luci-static/boundless/bg-custom." + s.bg_custom_ext + "?v=" + (s.app_version || "") });
+    tiles.forEach(function(t){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "btw-bg-tile"; b.setAttribute("data-bg", t.id);
+      if (t.grad) {
+        var g = document.createElement("span"); g.className = "btw-bg-grad"; b.appendChild(g);
+      } else {
+        var im = document.createElement("img"); im.src = t.img; im.alt = t.name; b.appendChild(im);
+      }
+      var lb = document.createElement("span"); lb.className = "lbl"; lb.textContent = t.name; b.appendChild(lb);
+      b.addEventListener("click", function(){ setBackground(t.id); });
+      grid.appendChild(b);
+    });
+  }
+  var els = grid.querySelectorAll(".btw-bg-tile");
+  for (var i = 0; i < els.length; i++) els[i].classList.toggle("sel", els[i].getAttribute("data-bg") === s.background);
+}
+function setBackground(id){
+  var st = $("btw-bg-status");
+  st.className = "btw-statusline"; st.textContent = "Menerapkan background...";
+  postJSON(URL_BACKGROUND, { background: id }).then(function(r){
+    if (!r.ok) {
+      st.className = "btw-statusline err";
+      st.textContent = "Gagal: " + (r.error || "tidak diketahui");
+      return;
+    }
+    st.className = "btw-statusline ok";
+    st.textContent = "Background diterapkan. Refresh halaman LuCI lain untuk melihatnya.";
+    refresh();
+  }).catch(function(){
+    st.className = "btw-statusline err";
+    st.textContent = "Gagal menghubungi server.";
+  });
+}
+$("btw-bg-file").addEventListener("change", function(){
+  var file = this.files && this.files[0];
+  this.value = "";
+  if (!file) return;
+  var st = $("btw-bg-status");
+  if (file.size > 2 * 1024 * 1024) {
+    st.className = "btw-statusline err";
+    st.textContent = "File lebih dari 2 MB.";
+    return;
+  }
+  var fd = new FormData();
+  fd.append("token", CSRF_TOKEN);
+  fd.append("file", file);
+  st.className = "btw-statusline"; st.textContent = "Mengupload background...";
+  fetch(URL_BG_UPLOAD, { method: "POST", credentials: "same-origin", body: fd }).then(function(r){
+    return r.json().catch(function(){ return { ok: false, error: "HTTP " + r.status }; });
+  }).then(function(j){
+    if (!j.ok) {
+      st.className = "btw-statusline err";
+      st.textContent = "Gagal: " + (j.error || "tidak diketahui");
+      return;
+    }
+    bgSig = "";
+    st.className = "btw-statusline ok";
+    st.textContent = "Background custom terpasang. Refresh halaman LuCI lain untuk melihatnya.";
+    refresh();
+  }).catch(function(){
+    st.className = "btw-statusline err";
+    st.textContent = "Gagal menghubungi server.";
+  });
+});
 
 /* ---------- Ganti tema ---------- */
 $("btw-btn-activate").addEventListener("click", function(){
@@ -538,6 +637,9 @@ function reapplyScheme(){
     if (s && s.scheme) return postJSON(URL_SCHEME, { scheme: s.scheme })
       .then(function(){
         if (s.material) return postJSON(URL_MATERIAL, { material: s.material }).catch(function(){});
+      })
+      .then(function(){
+        if (s.background) return postJSON(URL_BACKGROUND, { background: s.background }).catch(function(){});
       })
       .catch(function(){});
   }).catch(function(){});

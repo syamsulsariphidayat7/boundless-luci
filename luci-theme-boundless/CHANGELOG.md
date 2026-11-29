@@ -4,6 +4,20 @@ Semua perubahan penting tema ini dicatat di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/),
 versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [2.6.0] - 2026-11-29
+
+### Added
+
+- **Ganti Background dari dashboard**: file baru
+  `background.css` (dimuat header sesudah `material.css`,
+  ditulis dashboard) + folder `bg/` berisi **4 wallpaper
+  preset gelap** (Circuit, Aurora, Geometris, Antariksa —
+  WebP, total ±520 KB). Gambar pilihan menjadi latar halaman
+  yang tembus lewat permukaan kaca di mode Glass & Glass
+  Hitam RGB; gambar upload user (`bg-custom.*`) dan
+  `background.css` dipertahankan `install.sh` lintas
+  install ulang, seperti scheme.css/material.css.
+
 ## [2.5.2] - 2026-11-29
 
 ### Fixed

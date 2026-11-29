@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.6.0] - 2026-11-29
+
+### Added
+
+- **Kartu Background di dashboard**: pilih **Gradien Skema**,
+  4 preset gambar bawaan tema, atau **upload gambar sendiri**
+  (JPG/PNG/WebP, maks 2 MB, format dideteksi dari magic
+  bytes). Endpoint baru sejajar `background` &
+  `background_upload`; pilihan disimpan di UCI
+  `settings.background` dan ditulis ke `background.css` tema
+  (URL gambar custom diberi query versi dari ukuran berkas
+  supaya upload ulang tidak terjebak cache browser). Status
+  API membawa `background`, `bg_presets`, `bg_custom_ext`;
+  alur update menerapkan ulang pilihan background seperti
+  skema & material.
+
 ## [2.5.2] - 2026-11-29
 
 Tidak ada perubahan kode aplikasi pada rilis ini — nomor versi
