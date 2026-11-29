@@ -4,6 +4,23 @@ Semua perubahan penting tema ini dicatat di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/),
 versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [2.6.5] - 2026-11-29
+
+### Added
+
+- **5 preset background baru** (total 9): **Nebula**
+  (kabut antariksa ungu-teal), **Gelombang** (ombak abstrak
+  biru dongker), **Heksagon** (pola heksagon teknologi
+  samar), **Topografi** (garis kontur peta), **Kabut**
+  (siluet pegunungan berlapis kabut). Semua gelap & subtil
+  di `bg/`, 1920×1152 WebP.
+
+### Changed
+
+- **Cincin RGB lebih tipis**: padding cincin conic di
+  `rgb.css` 1.5px → **1px** (header, dock, sidebar, kartu —
+  satu aturan bersama).
+
 ## [2.6.4] - 2026-11-29
 
 ### Fixed

@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.6.5] - 2026-11-29
+
+- **5 preset background baru** terdaftar di `BG_PRESETS`
+  (total 9): Nebula, Gelombang, Heksagon, Topografi, Kabut —
+  berkas gambarnya ada di tema. Tile di kartu Background
+  dashboard otomatis bertambah (dirender dari daftar ini).
+
 ## [2.6.4] - 2026-11-29
 
 Tidak ada perubahan kode aplikasi pada rilis ini — nomor versi

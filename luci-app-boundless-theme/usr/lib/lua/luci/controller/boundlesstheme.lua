@@ -385,6 +385,11 @@ local BG_PRESETS = {
 	{ id = "aurora",  file = "bg-aurora.webp",  name = "Aurora" },
 	{ id = "geo",     file = "bg-geo.webp",     name = "Geometris" },
 	{ id = "space",   file = "bg-space.webp",   name = "Antariksa" },
+	{ id = "nebula",  file = "bg-nebula.webp",  name = "Nebula" },
+	{ id = "wave",    file = "bg-wave.webp",    name = "Gelombang" },
+	{ id = "hex",     file = "bg-hex.webp",     name = "Heksagon" },
+	{ id = "topo",    file = "bg-topo.webp",    name = "Topografi" },
+	{ id = "mist",    file = "bg-mist.webp",    name = "Kabut" },
 }
 
 local function bg_preset(id)
