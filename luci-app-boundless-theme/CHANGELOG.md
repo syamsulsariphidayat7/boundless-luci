@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.6.2] - 2026-11-29
+
+### Fixed
+
+- **Baris editor Dock tidak lagi putih di Glass Hitam RGB**:
+  latar baris & kolom isian editor yang tadinya hardcoded
+  `#fbfcfe`/`#fff` kini memakai variabel `--btw-rowbg` /
+  `--btw-inputbg` yang dibalik tema di mode gelap.
+
 ## [2.6.1] - 2026-11-29
 
 ### Added

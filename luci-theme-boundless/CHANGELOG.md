@@ -4,6 +4,21 @@ Semua perubahan penting tema ini dicatat di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/),
 versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [2.6.2] - 2026-11-29
+
+### Fixed
+
+- **Sapu permukaan terang generik di Glass Hitam RGB**
+  (laporan Syamsul: "masih banyak yang ga konsisten tuh
+  putih" dari 6 screenshot): zebra `cbi-rowstyle-2` &
+  `cbi-section-node` (baris putih halaman Modem), kartu
+  `ifacebox` Status > Overview, warna teks bawaan
+  `#maincontent`, dan kontrol form (input/select/textarea)
+  di luar `.cbi-section` kini ikut gelap transparan + teks
+  terang di `rgb.css`. Aplikasi ber-stylesheet sendiri
+  (HG680PCLS, Monitoring Kuota, tab Boundless Tools) tetap
+  butuh dukungan mode gelap di aplikasinya masing-masing.
+
 ## [2.6.1] - 2026-11-29
 
 ### Fixed
