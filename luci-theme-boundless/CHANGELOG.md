@@ -4,6 +4,17 @@ Semua perubahan penting tema ini dicatat di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/),
 versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [2.6.7] - 2026-11-29
+
+### Changed
+
+- **Cincin RGB setipis garis rambut** (permintaan Syamsul:
+  "tipis banget yang penting terlihat"): padding cincin
+  conic di `rgb.css` 1px → **0.5px** — di layar biasa
+  tampil sebagai garis samar setengah piksel, di layar
+  HiDPI tepat satu piksel perangkat. Berlaku serentak di
+  header, dock, sidebar, dan kartu.
+
 ## [2.6.6] - 2026-11-29
 
 ### Added

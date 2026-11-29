@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.6.7] - 2026-11-29
+
+Tidak ada perubahan kode aplikasi pada rilis ini — nomor versi
+mengikuti rilis gabungan 2.6.7 (perubahan ada di tema: cincin
+RGB ditipiskan jadi 0.5px).
+
 ## [2.6.6] - 2026-11-29
 
 - **10 preset background baru** terdaftar di `BG_PRESETS`
