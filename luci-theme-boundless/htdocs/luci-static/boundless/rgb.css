@@ -254,6 +254,33 @@ header::before,
 	border-bottom-color: rgba(255, 255, 255, .38);
 }
 
+/* Halaman login (sysauth): kartu .container bawaan cascade
+   putih solid (--white-color) dengan judul & label gelap -
+   di mode ini digelapkan jadi kaca hitam seperti kartu lain.
+   Panel formulirnya (.cbi-section) sudah kena kaca + cincin
+   RGB dari aturan umum di atas. */
+.node-main-login > .main .container {
+	background: rgba(9, 9, 13, var(--glass-card, .50));
+	backdrop-filter: blur(16px) saturate(1.25);
+	-webkit-backdrop-filter: blur(16px) saturate(1.25);
+	border: 1px solid rgba(255, 255, 255, .16);
+	border-radius: 16px;
+	box-shadow: none;
+	color: #e9e9ee;
+}
+.node-main-login > .main .container h2 { color: #f2f2f5; }
+.node-main-login .cbi-value-title { color: #e9e9ee; }
+.node-main-login .cbi-button-reset {
+	background: rgba(255, 255, 255, .08);
+	color: #e9e9ee;
+	border-color: rgba(255, 255, 255, .25);
+}
+.node-main-login .alert-message {
+	background: rgba(239, 68, 68, .15);
+	color: #f3b3ae;
+	border: 1px solid rgba(239, 68, 68, .4);
+}
+
 @media (prefers-reduced-motion: reduce) {
 	header::before, #menu::before,
 	#maincontent .cbi-section::before,

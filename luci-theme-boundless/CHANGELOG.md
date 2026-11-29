@@ -4,6 +4,19 @@ Semua perubahan penting tema ini dicatat di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/),
 versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [2.6.4] - 2026-11-29
+
+### Fixed
+
+- **Halaman login ikut gelap di Glass Hitam RGB** (laporan
+  Syamsul: kartu login masih putih): `.node-main-login
+  .container` bawaan cascade itu putih solid dengan judul
+  & label gelap — di `rgb.css` kini jadi kaca hitam
+  berblur + teks terang, label formulir diterangkan,
+  tombol Reset digelapkan, dan pesan error login dibuat
+  merah transparan. Panel formulirnya sudah kena kaca +
+  cincin RGB dari aturan `.cbi-section` umum.
+
 ## [2.6.3] - 2026-11-29
 
 ### Fixed

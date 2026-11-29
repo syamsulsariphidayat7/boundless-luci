@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.6.4] - 2026-11-29
+
+Tidak ada perubahan kode aplikasi pada rilis ini — nomor versi
+mengikuti rilis gabungan 2.6.4 (perubahan ada di tema: halaman
+login ikut gelap di Glass Hitam RGB).
+
 ## [2.6.3] - 2026-11-29
 
 Tidak ada perubahan kode aplikasi pada rilis ini — nomor versi
