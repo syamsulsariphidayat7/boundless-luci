@@ -33,6 +33,17 @@
 
 /* ---------- 1. Kaca hitam ---------- */
 
+/* Latar halaman ikut digelapkan (2.5.1, mencontoh
+   luci-theme-alpha: backdrop nyaris hitam total, permukaan
+   kaca gelap di atasnya) - tanpa ini kartu hitam terlihat
+   melayang di atas latar terang bawaan tema. Judul halaman
+   LuCI yang berada di luar kartu dibalik ke terang. */
+body { background-color: #0a0a0c; }
+.main { background: #0a0a0c; }
+.main-right { background-color: transparent; }
+#maincontent > .container > h2,
+#maincontent > .container > h3 { color: #f2f2f5; }
+
 /* Header: gradien skema diganti gradien hitam. */
 header, header > .fill {
 	background-image: linear-gradient(90deg,
@@ -48,6 +59,13 @@ header, header > .fill {
 .main > .main-left > .nav > li a { color: #cfcfd6; }
 .main > .main-left > .nav > .slide > .menu,
 .main > .main-left > .nav > li > [data-title] { color: #f2f2f5; }
+/* Link submenu: cascade.css mewarnainya var(--m3-text-2) via
+   selector .slide-menu yang lebih spesifik dari aturan di
+   atas - tanpa baris ini submenu redup di sidebar hitam
+   (bug 2.5.0, terlihat di screenshot Syamsul). Item aktif
+   tidak disentuh: latar pill + teksnya sudah sepasang. */
+.main > .main-left > .nav > .slide > .slide-menu > li > a { color: #cfcfd6; }
+.main > .main-left > .nav > .slide > .slide-menu > li:not(.active):hover > a { color: #ffffff; }
 
 /* Dock: gradien skema diganti gradien hitam. */
 #menu {
@@ -63,10 +81,14 @@ header, header > .fill {
 	color: #e9e9ee;
 }
 
-/* Variabel dashboard dibalik untuk mode ini. */
-.btw-wrap {
+/* Variabel dashboard dibalik untuk mode ini. Selector
+   diperkuat #maincontent (2.5.1): versi .btw-wrap polos seri
+   specificity-nya dengan aturan .btw-wrap di <style> halaman
+   dashboard dan KALAH urutan muat, jadi di 2.5.0 teks catatan
+   & judul dashboard tetap memakai warna terang-dasar. */
+#maincontent .btw-wrap {
 	--btw-text: #ececf1;
-	--btw-muted: #a8a8b3;
+	--btw-muted: #b3b3bc;
 	--btw-border: rgba(255, 255, 255, .16);
 	--btw-card: rgba(9, 9, 13, .84);
 }

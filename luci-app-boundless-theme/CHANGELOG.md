@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.5.1] - 2026-11-29
+
+Tidak ada perubahan kode aplikasi pada rilis ini — nomor versi
+mengikuti rilis gabungan 2.5.1 (perubahan ada di tema:
+perbaikan keterbacaan mode Glass Hitam RGB).
+
 ## [2.5.0] - 2026-11-29
 
 ### Added

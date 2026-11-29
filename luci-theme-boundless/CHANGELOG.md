@@ -4,6 +4,25 @@ Semua perubahan penting tema ini dicatat di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/),
 versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [2.5.1] - 2026-11-29
+
+### Fixed
+
+- **Glass Hitam RGB terlihat menyatu** (laporan Syamsul:
+  tampilan 2.5.0 "aneh"; arah perbaikan mencontoh
+  luci-theme-alpha — backdrop gelap total): latar halaman
+  (`.main` / `body`) kini ikut nyaris hitam dan judul halaman
+  di luar kartu dibalik terang, jadi kartu kaca hitam tidak
+  lagi melayang di atas latar terang.
+- **Teks submenu sidebar terbaca**: link submenu
+  (`.slide-menu > li > a`) kini terang — di 2.5.0 warnanya
+  kalah oleh aturan `var(--m3-text-2)` cascade.css yang
+  lebih spesifik.
+- **Teks catatan & judul dashboard terbaca**: override
+  variabel `--btw-*` diperkuat selectornya (`#maincontent
+  .btw-wrap`) — versi polos kalah urutan muat dari `<style>`
+  halaman dashboard, dan `--btw-muted` sedikit diterangkan.
+
 ## [2.5.0] - 2026-11-29
 
 ### Added
