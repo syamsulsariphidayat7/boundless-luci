@@ -285,7 +285,27 @@ header::before,
 	color: #e9e9ee;
 }
 .node-main-login > .main .container h2 { color: #f2f2f5; }
-.node-main-login .cbi-value-title { color: #e9e9ee; }
+.node-main-login .container label,
+.node-main-login .cbi-value-title { color: #e9e9ee !important; }
+/* Input login: warna ditegaskan di lingkup login, dan
+   autofill Chrome dicat ulang - autofill memaksa latar
+   pucat bawaan browser di atas aturan tema mana pun,
+   sementara teksnya sudah terang (tak terbaca). Bayangan
+   inset menimpa latar autofill dengan warna panel. */
+.node-main-login .cbi-input-text,
+.node-main-login input[type="text"],
+.node-main-login input[type="password"] {
+	background-color: rgba(255, 255, 255, .07);
+	color: #e9e9ee;
+}
+.node-main-login input:-webkit-autofill,
+.node-main-login input:-webkit-autofill:hover,
+.node-main-login input:-webkit-autofill:focus {
+	-webkit-box-shadow: 0 0 0 100px #17171d inset;
+	-webkit-text-fill-color: #e9e9ee;
+	caret-color: #e9e9ee;
+	transition: background-color 9999s ease-in-out 0s;
+}
 .node-main-login .cbi-button-reset {
 	background: rgba(255, 255, 255, .08);
 	color: #e9e9ee;

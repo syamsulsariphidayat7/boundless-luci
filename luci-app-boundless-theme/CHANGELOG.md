@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.6.10] - 2026-11-30
+
+Tidak ada perubahan kode aplikasi pada rilis ini — nomor versi
+mengikuti rilis gabungan 2.6.10 (perubahan ada di tema: label
++ input autofill halaman login di Glass Hitam RGB).
+
 ## [2.6.9] - 2026-11-30
 
 Tidak ada perubahan kode aplikasi pada rilis ini — nomor versi

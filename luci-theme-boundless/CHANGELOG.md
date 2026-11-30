@@ -4,6 +4,20 @@ Semua perubahan penting tema ini dicatat di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/),
 versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [2.6.10] - 2026-11-30
+
+### Fixed
+
+- **Label & input halaman login** di Glass Hitam RGB
+  (screenshot Syamsul): label Username/Password masih
+  gelap di atas panel hitam → kini `#e9e9ee !important`
+  di lingkup `.node-main-login`. Input yang pucat itu
+  **autofill Chrome** (popup kata sandi terlihat di
+  screenshot): latar pucat bawaan browser menimpa tema
+  sementara teksnya sudah terang — kini input
+  `:-webkit-autofill` dicat ulang dengan bayangan inset
+  warna panel + `-webkit-text-fill-color` terang.
+
 ## [2.6.9] - 2026-11-30
 
 ### Fixed
