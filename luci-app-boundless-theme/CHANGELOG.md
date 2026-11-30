@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.6.11] - 2026-11-30
+
+Tidak ada perubahan kode aplikasi pada rilis ini — nomor versi
+mengikuti rilis gabungan 2.6.11 (perubahan ada di tema: hover
+sidebar, rel bar progres, dan penguat gelap ifacebox/input/
+label/bilah aksi di Glass Hitam RGB).
+
 ## [2.6.10] - 2026-11-30
 
 Tidak ada perubahan kode aplikasi pada rilis ini — nomor versi

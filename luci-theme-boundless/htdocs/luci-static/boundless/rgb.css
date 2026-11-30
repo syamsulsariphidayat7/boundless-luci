@@ -78,6 +78,16 @@ header, header > .fill {
    tidak disentuh: latar pill + teksnya sudah sepasang. */
 .main > .main-left > .nav > .slide > .slide-menu > li > a { color: #cfcfd6; }
 .main > .main-left > .nav > .slide > .slide-menu > li:not(.active):hover > a { color: #ffffff; }
+/* Latar hover sidebar: cascade memakai --submenu-bg-hover
+   #e8eaed (abu terang) - di sidebar hitam jadi pill putih
+   dan teks terangnya tenggelam (laporan Syamsul: item
+   Firewall tak terbaca saat di-hover). Diganti kaca putih
+   samar; teks hover memang sudah terang. */
+.main > .main-left > .nav > li:hover,
+.main > .main-left > .nav > .slide > .menu:hover,
+.main > .main-left > .nav > .slide > .slide-menu > li:hover {
+	background: rgba(255, 255, 255, .08);
+}
 
 /* Dock: gradien skema diganti gradien hitam. */
 #menu {
@@ -244,6 +254,15 @@ header::before,
 #maincontent .cbi-value {
 	border-bottom-color: rgba(255, 255, 255, .08);
 }
+/* Bar progres (Status > Overview dll.): rel kosong
+   memakai var(--m3-surface-4) terang - di mode gelap
+   jadi putih mencolok (laporan Syamsul). Rel digelapkan
+   jadi putih samar; isian tetap gradien skema bawaan
+   cascade, label persen dibuat terang. */
+#maincontent .cbi-progressbar {
+	background: rgba(255, 255, 255, .10);
+}
+#maincontent .cbi-progressbar::after { color: #e9e9ee; }
 #maincontent .cbi-rowstyle-2,
 #maincontent .cbi-section .cbi-section-node:nth-of-type(2n),
 #maincontent .cbi-section table > tbody > tr:nth-of-type(2n),
@@ -259,6 +278,39 @@ header::before,
 	color: #f2f2f5;
 }
 #maincontent .ifacebox-body { color: #cfcfd6; }
+/* Penguat mode gelap (laporan Syamsul 30 Nov: input form
+   System > System tetap putih, kartu ifacebox Overview
+   tetap putih, label form gelap, bilah aksi bawah putih).
+   Lapisan gradien cascade mengecat background-image
+   terang (var --m3-grad-surface*) di elemen-elemen ini,
+   dan label .cbi-value-title memang belum punya aturan
+   gelap di luar halaman login. Gambar gradien dimatikan
+   dan warna ditegaskan dengan !important. */
+#maincontent .ifacebox,
+#maincontent .ifacebox-head,
+#maincontent .network-status-table {
+	background-image: none !important;
+}
+#maincontent input[type="text"],
+#maincontent input[type="number"],
+#maincontent input[type="password"],
+#maincontent input[type="search"],
+#maincontent input[type="email"],
+#maincontent input[type="url"],
+#maincontent input[type="tel"],
+#maincontent input:not([type]),
+#maincontent select,
+#maincontent textarea,
+#maincontent .cbi-input-text,
+#maincontent .cbi-dropdown {
+	background-color: rgba(255, 255, 255, .07) !important;
+	background-image: none !important;
+}
+#maincontent .cbi-value-title { color: #e9e9ee; }
+#maincontent .cbi-page-actions {
+	background: rgba(9, 9, 13, .55);
+	background-image: none !important;
+}
 #maincontent input[type="text"],
 #maincontent input[type="number"],
 #maincontent input[type="password"],

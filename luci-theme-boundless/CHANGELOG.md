@@ -4,6 +4,26 @@ Semua perubahan penting tema ini dicatat di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/),
 versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [2.6.11] - 2026-11-30
+
+### Fixed
+
+- **Hover sidebar** di Glass Hitam RGB: latar hover
+  memakai `--submenu-bg-hover` `#e8eaed` terang — item
+  (mis. Firewall) jadi pill putih dan teksnya tenggelam.
+  Kini kaca putih samar `rgba(255,255,255,.08)`.
+- **Rel kosong bar progres** (Status > Overview):
+  memakai `--m3-surface-4` terang → putih mencolok.
+  Kini `rgba(255,255,255,.10)`, label persen terang.
+- **Penguat gelap menyeluruh** ("masih banyak blank
+  putih"): lapisan gradien cascade mengecat
+  `background-image` terang di kartu ifacebox dan tabel
+  status jaringan → dimatikan di mode ini; latar
+  input/select/textarea ditegaskan `!important`
+  (form System > System tadinya kotak putih teks
+  putih); label form `.cbi-value-title` kini terang di
+  semua halaman; bilah `.cbi-page-actions` digelapkan.
+
 ## [2.6.10] - 2026-11-30
 
 ### Fixed
