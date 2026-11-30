@@ -188,7 +188,7 @@ header::before,
 }
 #maincontent .cbi-section table,
 #maincontent .cbi-section .table {
-	box-shadow: 0 0 0 1px rgba(255, 255, 255, .14);
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, .08);
 }
 #maincontent .cbi-section tr > td,
 #maincontent .cbi-section tr > th,
@@ -228,6 +228,21 @@ header::before,
 #maincontent .th {
 	color: #e9e9ee;
 	border-top-color: rgba(255, 255, 255, .10);
+}
+/* Garis pemisah baris (2.6.9): lapisan M3 cascade menggambar
+   border-bottom semua baris tabel + baris form .cbi-value
+   dengan var(--m3-outline) #dadce0 - nyaris putih solid,
+   di atas kaca hitam jadi garis terang mencolok di hampir
+   semua halaman (laporan Syamsul dari Status > Overview).
+   Warnanya diambil alih jadi putih transparan samar untuk
+   seluruh area konten; bingkai luar tabel ikut dilembutkan. */
+#maincontent tr > td,
+#maincontent tr > th,
+#maincontent .tr > .td,
+#maincontent .tr > .th,
+#maincontent .cbi-section-table-row,
+#maincontent .cbi-value {
+	border-bottom-color: rgba(255, 255, 255, .08);
 }
 #maincontent .cbi-rowstyle-2,
 #maincontent .cbi-section .cbi-section-node:nth-of-type(2n),

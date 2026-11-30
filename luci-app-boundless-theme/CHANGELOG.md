@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.6.9] - 2026-11-30
+
+Tidak ada perubahan kode aplikasi pada rilis ini — nomor versi
+mengikuti rilis gabungan 2.6.9 (perubahan ada di tema: garis
+pemisah baris tabel dilembutkan di Glass Hitam RGB).
+
 ## [2.6.8] - 2026-11-29
 
 Tidak ada perubahan kode aplikasi pada rilis ini — nomor versi

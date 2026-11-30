@@ -4,6 +4,20 @@ Semua perubahan penting tema ini dicatat di sini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/),
 versi mengikuti [Semantic Versioning](https://semver.org/).
 
+## [2.6.9] - 2026-11-30
+
+### Fixed
+
+- **Garis pemisah baris tabel terlalu terang** di Glass
+  Hitam RGB (laporan Syamsul: "ganggu, hampir di setiap
+  halaman LuCI"): lapisan M3 cascade menggambar
+  `border-bottom` semua baris dengan `var(--m3-outline)`
+  `#dadce0` nyaris putih solid. Di `rgb.css` kini
+  `border-bottom-color: rgba(255,255,255,.08)` untuk
+  seluruh `#maincontent` (sel tabel, `.cbi-section-table-row`,
+  baris form `.cbi-value`), dan bingkai luar tabel
+  dilembutkan `.14` → `.08`.
+
 ## [2.6.8] - 2026-11-29
 
 ### Fixed
